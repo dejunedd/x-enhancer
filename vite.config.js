@@ -1,0 +1,18 @@
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+import monkey from 'vite-plugin-monkey';
+
+// https://vitejs.dev/config/
+export default defineConfig({
+  plugins: [
+    react(),
+    monkey({
+      entry: 'src/main.jsx',
+      userscript: {
+        icon: 'https://vitejs.dev/logo.svg',
+        namespace: 'dejunedd/x-enhancer',
+        match: ['https://x.com/*'],
+      },
+    }),
+  ],
+});
